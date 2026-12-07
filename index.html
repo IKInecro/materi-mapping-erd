@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mapping ERD — Basis Data</title>
+  <meta name="description" content="Materi Mapping ERD dalam 7 level: entitas, atribut, relasi, weak entity, multivalue, dan sintesis. Ringkas, bisa disentuh, buat HP.">
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="preload" href="assets/fonts/vcr-osd-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#konten">Lompat ke materi</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-card">
+      <p class="boot-kode">BASIS DATA · P5</p>
+      <p class="boot-logo">MAPPING<br><span>ERD</span></p>
+      <div class="boot-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="boot-note">MENYIAPKAN 7 POIN</p>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="chrome">
+      <button type="button" class="btn chrome-back" id="btnBack" aria-label="Kembali ke menu">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 L3 6 L8 11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>MENU</span>
+      </button>
+
+      <div class="chrome-readout">
+        <span class="chrome-kode" id="chromeKode">P5</span>
+        <strong class="chrome-title" id="chromeTitle">MAPPING ERD</strong>
+      </div>
+
+      <div class="chrome-actions">
+        <button type="button" class="btn btn-icon" id="btnTheme" aria-pressed="false" aria-label="Mode gelap">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M12.6 3.4l-2.1 2.1M5.5 10.5l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sfx" id="btnSfx" aria-pressed="true" aria-label="Matikan efek suara">SFX ON</button>
+      </div>
+    </header>
+
+    <main id="konten" tabindex="-1">
+      <noscript><p class="panel">Materi ini butuh JavaScript. Aktifkan dulu, lalu muat ulang halaman.</p></noscript>
+    </main>
+
+    <footer class="bar" aria-label="Navigasi antar poin">
+      <button type="button" class="btn bar-btn" id="btnPrev" aria-label="Poin sebelumnya">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 L3 6 L8 11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="bar-mid">
+        <div class="meter" aria-hidden="true"><span id="barFill"></span></div>
+        <span class="bar-label" id="barLabel">MENU</span>
+      </div>
+      <button type="button" class="btn bar-btn" id="btnNext" aria-label="Poin berikutnya">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1 L9 6 L4 11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
