@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T19:10:00Z",
+  "title": "Design System: Mapping ERD — Database Quest",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fafafa" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#111111" },
+      "surface": { "role": "neutral", "displayName": "Surface White", "canonical": "#ffffff" },
+      "muted": { "role": "neutral", "displayName": "Muted Graphite", "canonical": "#555555" },
+      "signal-yellow": { "role": "primary", "displayName": "Signal Yellow", "canonical": "#facc15" },
+      "signal-pink": { "role": "secondary", "displayName": "Signal Pink", "canonical": "#ff4d8d" },
+      "signal-blue": { "role": "secondary", "displayName": "Focus Blue", "canonical": "#0038ff" },
+      "signal-green": { "role": "tertiary", "displayName": "Result Green", "canonical": "#22c55e" },
+      "signal-orange": { "role": "tertiary", "displayName": "Violation Orange", "canonical": "#ff5500" },
+      "note-pink": { "role": "secondary", "displayName": "Note Pink", "canonical": "#ffe1ec" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "VCR OSD Mono", "purpose": "Chrome, tombol, label mesin, angka." },
+      "headline": { "displayName": "Oswald Display", "purpose": "Judul menu MAPPING ERD." },
+      "title": { "displayName": "Oswald Title", "purpose": "Judul tiap poin dan nama level." },
+      "body": { "displayName": "Space Grotesk", "purpose": "Kalimat penjelas, tip, kuis." },
+      "mono": { "displayName": "JetBrains Mono", "purpose": "Chip, tabel, caption diagram, skema." }
+    },
+    "shadows": [
+      { "name": "frame", "value": "14px 14px 0 #111111", "purpose": "Frame aplikasi di desktop (>=560px)." },
+      { "name": "panel", "value": "8px 8px 0 #111111", "purpose": "Tip, boot card, tabel." },
+      { "name": "card", "value": "6px 6px 0 #111111", "purpose": "Kartu level dan panel ERD." },
+      { "name": "inline", "value": "4px 4px 0 #111111", "purpose": "Kotak transformasi, baris relasi, kartu atribut." },
+      { "name": "control", "value": "3px 3px 0 #111111", "purpose": "Tombol chrome dan bar." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Transisi masuk layar dan meter." },
+      { "name": "rise", "value": "0.3s ease-out-expo translateY(10px)->0", "purpose": "Layar dan kartu level muncul; delay 45ms per kartu." },
+      { "name": "press", "value": "0.1s linear translate(3px,3px)", "purpose": "Tombol dan kartu saat ditekan." }
+    ],
+    "breakpoints": [
+      { "name": "small", "value": "380px" },
+      { "name": "frame", "value": "560px" }
+    ],
+    "narrative": {
+      "northStar": "Level Select Arcade, Printed on Office Paper",
+      "overview": "Materi Mapping ERD diperlakukan sebagai tujuh level mesin arcade yang digambar di kertas kerja: tinta hitam, garis 3px, bayangan keras, satu warna sinyal per poin. Dunia diambil dari portofolio-game-revamp milik pemilik proyek, termasuk font dan SFX.",
+      "keyCharacteristics": [
+        "Kertas #FAFAFA, tinta #111, border 3px, hard shadow 8px.",
+        "Kuning = aksi, pink = petunjuk, biru = fokus, hijau = benar, oranye = pelanggaran.",
+        "Frame ponsel 480px dengan border kiri-kanan.",
+        "Label mesin VCR + judul Oswald + isi Space Grotesk + skema JetBrains Mono."
+      ],
+      "rules": [
+        { "name": "The One Signal Rule", "body": "Satu layar memakai kuning sebagai aksi utama; sinyal lain hanya di badge, tag, atau hasil.", "section": "colors" },
+        { "name": "The Two-Voice Rule", "body": "Oswald hanya untuk judul; VCR hanya untuk label mesin dan angka.", "section": "typography" },
+        { "name": "The Hard Offset Rule", "body": "Bayangan selalu offset penuh tanpa blur atau opacity.", "section": "elevation" }
+      ],
+      "dos": [
+        "Do pakai border 3px tinta dan hard shadow tanpa blur.",
+        "Do jaga teks isi 12.5-15px dengan measure 34-38ch.",
+        "Do sertakan prefers-reduced-motion dan fokus keyboard."
+      ],
+      "donts": [
+        "Don't menambahkan sudut membulat, gradien dekoratif, atau bayangan blur.",
+        "Don't memakai Oswald untuk paragraf atau VCR untuk kalimat panjang.",
+        "Don't menurunkan teks tombol fungsional di bawah 11px."
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Chrome Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Tombol kotak di chrome atas dan bar bawah.",
+      "html": "<button class=\"btn\" type=\"button\">MENU</button>",
+      "css": ".btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:0 9px; border:3px solid #111; background:#fff; color:#111; box-shadow:3px 3px 0 #111; font:11px/1 'VCR OSD Mono', monospace; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; transition:transform .1s, box-shadow .1s; } .btn:active { transform:translate(3px,3px); box-shadow:0 0 0 #111; } .btn:focus-visible { outline:3px solid #0038ff; outline-offset:3px; }"
+    },
+    {
+      "name": "Level Card",
+      "kind": "card",
+      "refersTo": "level-card",
+      "description": "Kartu level di grid menu; kartu 07 melebar dan kuning.",
+      "html": "<button class=\"lvl\" type=\"button\"><span class=\"lvl-no\">01</span><span class=\"lvl-kode\">A</span><span class=\"lvl-name\">KONSEP DASAR</span><p>ERD &rarr; tabel</p></button>",
+      "css": ".lvl { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:108px; padding:9px 10px 11px; border:3px solid #111; background:#fff; box-shadow:6px 6px 0 #111; text-align:left; cursor:pointer; } .lvl:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 #111; } .lvl:active { transform:translate(4px,4px); box-shadow:2px 2px 0 #111; }"
+    },
+    {
+      "name": "Key Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Poin kunci di bawah hook tiap level.",
+      "html": "<li class=\"chip\">PK &amp; FK penentu bentuk</li>",
+      "css": ".chip { padding:4px 7px; border:2px solid #111; background:#fff; box-shadow:2px 2px 0 #111; font:9.5px/1.25 'JetBrains Mono', monospace; }"
+    },
+    {
+      "name": "Brutal Table",
+      "kind": "custom",
+      "refersTo": "table-wrap",
+      "description": "Tabel perbandingan dengan header kuning dan baris pertama mono.",
+      "html": "<div class=\"table-wrap\"><table><thead><tr><th>Aspek</th><th>ERD</th><th>Tabel</th></tr></thead><tbody><tr><th>Bentuk</th><td>gambar</td><td>baris &amp; kolom</td></tr></tbody></table></div>",
+      "css": ".table-wrap { overflow-x:auto; border:3px solid #111; background:#fff; box-shadow:6px 6px 0 #111; } .table-wrap thead th { background:#facc15; color:#111; border-bottom:3px solid #111; font:9px/1.2 'VCR OSD Mono', monospace; text-transform:uppercase; letter-spacing:.06em; } .table-wrap tbody th { background:#fff; font:700 10.5px/1.35 'JetBrains Mono', monospace; white-space:nowrap; } .table-wrap td { padding:7px 8px; border-bottom:2px solid #111; vertical-align:top; }"
+    },
+    {
+      "name": "Petunjuk Note",
+      "kind": "custom",
+      "description": "Kotak tips miring dengan ikon percikan.",
+      "html": "<div class=\"tip\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#111\" stroke-width=\"2.2\"><path d=\"M12 2v6M12 16v6M2 12h6M16 12h6\"/></svg><p><strong>PETUNJUK</strong>Mapping bukan menggambar ulang.</p></div>",
+      "css": ".tip { display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border:3px solid #111; background:#ffe1ec; color:#111; box-shadow:6px 6px 0 #111; transform:rotate(-.7deg); } .tip p { font-size:12.5px; line-height:1.45; } .tip strong { display:block; margin-bottom:4px; font:9px/1 'VCR OSD Mono', monospace; letter-spacing:.1em; }"
+    },
+    {
+      "name": "Progress Meter",
+      "kind": "nav",
+      "description": "Meter progres kuning di bar bawah dan menu.",
+      "html": "<div class=\"meter\" aria-hidden=\"true\"><span style=\"display:block;height:100%;width:43%;background:#facc15\"></span></div>",
+      "css": ".meter { position:relative; flex:1; width:100%; height:12px; border:3px solid #111; background:#fff; overflow:hidden; } .meter span { display:block; height:100%; background:#facc15; transition:width .28s cubic-bezier(.16,1,.3,1); }"
+    }
+  ]
+}

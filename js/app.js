@@ -61,7 +61,7 @@
   }
 
   function syncSfxButton() {
-    btnSfx.textContent = sfxOn ? "SFX ON" : "SFX OFF";
+    btnSfx.textContent = "SFX";
     btnSfx.setAttribute("aria-pressed", String(sfxOn));
     btnSfx.setAttribute("aria-label", sfxOn ? "Matikan efek suara" : "Nyalakan efek suara");
   }
