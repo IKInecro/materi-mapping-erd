@@ -38,7 +38,6 @@
       <path d="M124 115 L136 150"/>
       <path d="M236 115 L224 150"/>
       <path d="M282 43 L288 92"/>
-      <path d="M300 130 L306 160"/>
       <path d="M334 130 L334 224"/>
     </g>
     <g font-family="'JetBrains Mono',monospace" font-size="8" fill="#111" text-anchor="middle">
@@ -62,52 +61,52 @@
     <text x="180" y="286" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#555" text-anchor="middle">elips = atribut · belah ketupat = relasi · (PK) = primary key</text>
     <g class="hotspots">
       <rect class="hot" x="16" y="88" width="112" height="46" fill="transparent" role="button" tabindex="0"
-        data-info="Entitas MAHASISWA jadi tabel mahasiswa. NIM dipilih sebagai primary key." aria-label="Entitas Mahasiswa"/>
+        data-info="Entitas MAHASISWA → tabel mahasiswa. NIM jadi PK karena unik tiap baris; atribut lain jadi kolom." aria-label="Entitas Mahasiswa"/>
       <rect class="hot" x="232" y="88" width="112" height="46" fill="transparent" role="button" tabindex="0"
-        data-info="Entitas MATA_KULIAH jadi tabel mata_kuliah. Kode_MK sebagai primary key." aria-label="Entitas Mata Kuliah"/>
+        data-info="Entitas MATA_KULIAH → tabel mata_kuliah. Kode_MK jadi PK; nama_mk dan sks jadi kolom." aria-label="Entitas Mata Kuliah"/>
       <rect class="hot" x="132" y="122" width="96" height="56" fill="transparent" role="button" tabindex="0"
-        data-info="Relasi Mengambil, kardinalitas N:M. Hasil mapping: tabel jembatan mengambil dengan dua foreign key." aria-label="Relasi Mengambil"/>
+        data-info="Relasi Mengambil (N:M) → tabel jembatan mengambil, kolom nim FK + kode_mk FK." aria-label="Relasi Mengambil"/>
       <ellipse class="hot" cx="50" cy="32" rx="34" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="NIM: atribut sederhana, unik tiap baris, jadi primary key tabel mahasiswa." aria-label="Atribut NIM"/>
+        data-info="Atribut NIM → kolom nim, jadi PK tabel mahasiswa karena unik tiap baris." aria-label="Atribut NIM"/>
       <ellipse class="hot" cx="116" cy="32" rx="28" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Nama: atribut sederhana, langsung jadi kolom nama." aria-label="Atribut Nama"/>
+        data-info="Atribut Nama → kolom nama biasa. Bukan kunci, karena bisa sama untuk dua orang." aria-label="Atribut Nama"/>
       <ellipse class="hot" cx="52" cy="168" rx="46" ry="15" fill="transparent" role="button" tabindex="0"
-        data-info="Tanggal_Lahir: atribut sederhana. Umur dihitung dari kolom ini, bukan disimpan." aria-label="Atribut Tanggal Lahir"/>
+        data-info="Atribut Tanggal_Lahir → kolom tanggal_lahir. Umur dihitung saat query, tidak disimpan." aria-label="Atribut Tanggal Lahir"/>
       <ellipse class="hot" cx="122" cy="190" rx="32" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Alamat: atribut komposit, dipecah jadi kolom jalan, kota, dan kode_pos." aria-label="Atribut Alamat"/>
+        data-info="Atribut komposit Alamat → tiga kolom: jalan, kota, kode_pos (bukan satu kolom 'alamat')." aria-label="Atribut Alamat"/>
       <ellipse class="hot" cx="46" cy="244" rx="31" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="No_Telp: di ERD ini menempel pada Alamat. Kalau satu orang punya banyak nomor, pindahkan ke tabel telepon (poin F)." aria-label="Atribut No Telp"/>
+        data-info="No_Telp di ERD ini sifatnya komposit. Kalau banyak nomor per orang → tabel telepon (poin F)." aria-label="Atribut No Telp"/>
       <ellipse class="hot" cx="100" cy="244" rx="24" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Jalan: komponen Alamat, jadi kolom jalan." aria-label="Atribut Jalan"/>
+        data-info="Komponen Jalan → kolom jalan. Contoh query: WHERE jalan = &quot;Merdeka&quot;." aria-label="Atribut Jalan"/>
       <ellipse class="hot" cx="146" cy="244" rx="22" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Kota: komponen Alamat, jadi kolom kota." aria-label="Atribut Kota"/>
+        data-info="Komponen Kota → kolom kota. Contoh query: WHERE kota = &quot;Bandung&quot;." aria-label="Atribut Kota"/>
       <ellipse class="hot" cx="200" cy="244" rx="33" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Kode_Pos: komponen Alamat, jadi kolom kode_pos." aria-label="Atribut Kode Pos"/>
+        data-info="Komponen Kode_Pos → kolom kode_pos. Tiap bagian Alamat dapat kolom sendiri." aria-label="Atribut Kode Pos"/>
       <ellipse class="hot" cx="282" cy="32" rx="42" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Kode_MK: atribut sederhana dan unik, jadi primary key tabel mata_kuliah." aria-label="Atribut Kode MK"/>
+        data-info="Atribut Kode_MK → kolom kode_mk, jadi PK tabel mata_kuliah karena unik." aria-label="Atribut Kode MK"/>
       <ellipse class="hot" cx="296" cy="172" rx="32" ry="15" fill="transparent" role="button" tabindex="0"
-        data-info="NamaMK: atribut sederhana, jadi kolom nama_mk." aria-label="Atribut Nama MK"/>
+        data-info="Atribut NamaMK → kolom nama_mk biasa. Namanya tidak dijamin unik, jadi bukan kunci." aria-label="Atribut Nama MK"/>
       <ellipse class="hot" cx="332" cy="236" rx="26" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="SKS: atribut sederhana, jadi kolom sks di tabel mata_kuliah." aria-label="Atribut SKS"/>
+        data-info="Atribut SKS → kolom sks di tabel mata_kuliah (angka, bukan kunci)." aria-label="Atribut SKS"/>
     </g>
   </svg>`;
 
   var WEAK_CHEN = `
   <svg viewBox="0 0 340 258" role="img" aria-labelledby="erdE-title">
-    <title id="erdE-title">Weak entity Nilai di dalam relasi Mengambil</title>
+    <title id="erdE-title">Weak entity Nilai di dalam relasi Mengambil, dengan garis ganda dan kunci parsial</title>
     <g stroke="#111" stroke-width="3" fill="#fff">
       <rect x="8" y="52" width="92" height="40"/>
       <rect x="240" y="52" width="92" height="40"/>
       <polygon points="170,46 212,72 170,98 128,72"/>
       <rect x="132" y="146" width="76" height="40"/>
-      <rect x="138" y="152" width="64" height="28" fill="none"/>
-      <ellipse cx="170" cy="226" rx="28" ry="12" fill="none" stroke-dasharray="6 5"/>
+      <rect class="weak-double" x="138" y="152" width="64" height="28" fill="none"/>
+      <ellipse class="weak-double" cx="170" cy="226" rx="28" ry="12" fill="none" stroke-dasharray="6 5"/>
     </g>
     <g stroke="#111" stroke-width="3" fill="none">
       <path d="M100 72 L128 72"/>
       <path d="M212 72 L240 72"/>
+      <path class="weak-double" d="M165 98 L165 146"/>
       <path d="M170 98 L170 146"/>
-      <path d="M165 98 L165 146"/>
       <path d="M170 192 L170 210"/>
     </g>
     <text x="170" y="176" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">NILAI</text>
@@ -119,16 +118,16 @@
     </g>
     <text x="188" y="126" font-family="'JetBrains Mono',monospace" font-size="9" fill="#555">identifying</text>
     <g class="hotspots">
-      <rect class="hot" x="8" y="52" width="92" height="40" fill="transparent" role="button" tabindex="0"
-        data-info="Entitas kuat pemilik. Primary key-nya ikut menentukan identitas Nilai." aria-label="Entitas Mahasiswa"/>
-      <rect class="hot" x="240" y="52" width="92" height="40" fill="transparent" role="button" tabindex="0"
-        data-info="Entitas kuat pemilik kedua. Kode MK ikut masuk ke primary key Nilai." aria-label="Entitas Mata Kuliah"/>
+      <rect class="hot" x="4" y="48" width="100" height="48" fill="transparent" role="button" tabindex="0"
+        data-info="MAHASISWA entitas kuat, punya PK nim. Tanpa NILAI pun tetap bisa berdiri sendiri." aria-label="Entitas Mahasiswa"/>
+      <rect class="hot" x="236" y="48" width="100" height="48" fill="transparent" role="button" tabindex="0"
+        data-info="MATA_KULIAH entitas kuat, PK kode_mk. Memberi satu bagian identitas ke NILAI." aria-label="Entitas Mata Kuliah"/>
       <polygon class="hot" points="170,46 212,72 170,98 128,72" fill="transparent" role="button" tabindex="0"
-        data-info="Identifying relation: relasi yang menentukan identitas weak entity di bawahnya." aria-label="Relasi Mengambil"/>
+        data-info="Mengambil = identifying relation. Relasi ini yang memberi identitas ke weak entity NILAI." aria-label="Identifying relation"/>
       <rect class="hot" x="132" y="146" width="76" height="40" fill="transparent" role="button" tabindex="0"
-        data-info="Weak entity NILAI. Hasil mapping: primary key gabungan (nim, kode_mk), keduanya juga foreign key." aria-label="Weak entity Nilai"/>
-      <ellipse class="hot" cx="170" cy="226" rx="30" ry="14" fill="transparent" role="button" tabindex="0"
-        data-info="Kunci parsial: unik hanya di dalam satu pemilik, bukan unik global." aria-label="Kunci parsial"/>
+        data-info="NILAI weak entity, persegi ganda. Jadi tabel nilai tanpa PK mandiri." aria-label="Weak entity Nilai"/>
+      <ellipse class="hot" cx="170" cy="226" rx="28" ry="12" fill="transparent" role="button" tabindex="0"
+        data-info="Kunci parsial: unik hanya di dalam satu pemilik, bukan global. PK gabung dengan kunci pemilik." aria-label="Kunci parsial"/>
     </g>
   </svg>`;
 
@@ -213,6 +212,89 @@
     <li class="flow-step"><span class="flow-no">5</span><div><strong>Cek ulang</strong><span>tiap kolom atomic, tiap baris punya identitas</span></div></li>
   </ol>`;
 
+  /* ---------- pembuka tiap poin: "APA ITU" ---------- */
+  var APA_ITU = {
+    a: {
+      tanya: "Apa itu", topik: "mapping ERD",
+      def: "Mapping ERD adalah pekerjaan menerjemahkan satu ERD (gambar entitas, atribut, relasi) menjadi tabel relasional yang siap di-query.",
+      poin: ["<b>ERD = rancangan.</b> Gambarnya dipakai untuk berpikir, bukan untuk dibuka aplikasi.",
+        "<b>DBMS hanya baca tabel.</b> Tidak ada kotak, elips, atau belah ketupat di dalam database.",
+        "<b>Hasilnya skema + kunci.</b> Tabel, kolom, primary key, foreign key."],
+      nyata: ["Daftar nilai di papan", "Dosen mencatat siapa mengambil apa"],
+      db: ["Tabel relasional", "mahasiswa · mata_kuliah · mengambil"]
+    },
+    b: {
+      tanya: "Apa itu", topik: "entitas",
+      def: "Entitas adalah objek atau hal nyata yang datanya disimpan; tiap entitas kuat jadi satu tabel.",
+      poin: ["<b>Entitas = benda, bukan sifat.</b> Benda bisa punya banyak baris data sendiri.",
+        "<b>Contoh: Mahasiswa.</b> Tiap mahasiswa punya NIM, nama, dan tanggal lahir sendiri.",
+        "<b>Batas: Alamat bukan entitas.</b> Alamat menempel pada mahasiswa; ia atribut."],
+      nyata: ["Mahasiswa dan Mata Kuliah", "Dua jenis benda yang diurus"],
+      db: ["Dua tabel", "mahasiswa · mata_kuliah"]
+    },
+    c: {
+      tanya: "Apa itu", topik: "atribut",
+      def: "Atribut adalah sifat atau data yang dimiliki entitas; jenisnya menentukan jadi berapa kolom.",
+      poin: ["<b>Empat jenis.</b> Sederhana, komposit, multivalue, dan turunan.",
+        "<b>Komposit &amp; multivalue diperlakukan khusus.</b> Komposit dipecah; multivalue pindah tabel.",
+        "<b>Nama atribut jadi nama kolom.</b> Nama di ERD dipakai apa adanya di tabel."],
+      nyata: ["Data tiap mahasiswa", "NIM, nama, tanggal lahir, alamat"],
+      db: ["Kolom di tabel", "nim · nama · tanggal_lahir · jalan…"]
+    },
+    d: {
+      tanya: "Apa itu", topik: "relasi",
+      def: "Relasi adalah hubungan bermakna antar entitas; kardinalitasnya (1:1, 1:N, N:M) menentukan di mana foreign key diletakkan.",
+      poin: ["<b>Relasi bukan tabel baru</b> — kecuali N:M, yang butuh tabel jembatan.",
+        "<b>FK menunjuk PK.</b> Foreign key hanya sah jika primary key tujuan sudah ada.",
+        "<b>Karena itu urutan penting.</b> Tabel tujuan dulu, baru FK-nya."],
+      nyata: ["Mahasiswa mengambil MK", "Satu mahasiswa, banyak mata kuliah"],
+      db: ["Tabel jembatan", "mengambil(nim FK, kode_mk FK)"]
+    },
+    e: {
+      tanya: "Apa itu", topik: "weak entity",
+      def: "Weak entity adalah entitas yang tidak punya atribut kunci unik sendiri, sehingga identitasnya berasal dari entitas pemilik.",
+      poin: ["<b>Contoh: Nilai.</b> Tanpa pemiliknya, satu baris nilai tidak bisa dibedakan.",
+        "<b>PK gabungan.</b> Kunci pemilik + kunci parsial jadi primary key bersama.",
+        "<b>Garis ganda di ERD.</b> Persegi ganda = weak entity, elips putus-putus = kunci parsial."],
+      nyata: ["Nilai ujian", "Budi dapat 85 di Basis Data"],
+      db: ["PK gabungan", "nilai(nim, kode_mk, skor)"]
+    },
+    f: {
+      tanya: "Apa itu", topik: "multivalue",
+      def: "Atribut multivalue adalah atribut yang dalam satu entitas bisa punya banyak nilai, sehingga tidak boleh disimpan di satu kolom.",
+      poin: ["<b>Contoh: nomor telepon.</b> Satu mahasiswa bisa punya lebih dari satu nomor.",
+        "<b>Melanggar 1NF.</b> Satu sel berisi daftar nilai = data tidak atomik.",
+        "<b>Pindah ke tabel sendiri.</b> Tabel telepon(nim, nomor), satu baris per nomor."],
+      nyata: ["Dua nomor HP", "0812… dan 0813… di satu orang"],
+      db: ["Tabel telepon", "telepon(nim FK, nomor)"]
+    },
+    g: {
+      tanya: "Kenapa", topik: "urutannya penting",
+      def: "Lima langkah mapping berurutan karena foreign key baru bisa ditentukan setelah tabel tujuan dan primary key-nya ada.",
+      poin: ["<b>Entitas dulu.</b> Tabel dan primary key dibentuk sebelum apa pun menunjuk ke sana.",
+        "<b>Lalu atribut, relasi, N:M.</b> Tiap langkah butuh hasil langkah sebelumnya.",
+        "<b>Terakhir cek.</b> Validasi atomic, PK, dan FK sebelum dipakai."],
+      nyata: ["Urutan kerja", "Mahasiswa dulu, baru nilai menunjuk ke sana"],
+      db: ["Skema final", "mahasiswa · mata_kuliah · mengambil"]
+    }
+  };
+
+  function apaItuHTML(id) {
+    var d = APA_ITU[id];
+    if (!d) return "";
+    return '<section class="apa-itu" aria-labelledby="apaItuTitle">' +
+      '<p class="sec-label">Apa itu</p>' +
+      '<p class="apa-itu-q" id="apaItuTitle">' + d.tanya + ' <b>' + d.topik + '</b>?</p>' +
+      '<p class="apa-itu-def">' + d.def + '</p>' +
+      '<ul class="apa-itu-poin">' + d.poin.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' +
+      '<div class="apa-itu-contoh">' +
+        '<div class="apa-itu-card"><span>di dunia nyata</span><strong>' + d.nyata[0] + '</strong><p>' + d.nyata[1] + '</p></div>' +
+        '<div class="apa-itu-arrow" aria-hidden="true">→</div>' +
+        '<div class="apa-itu-card"><span>di database</span><strong>' + d.db[0] + '</strong><p>' + d.db[1] + '</p></div>' +
+      '</div>' +
+    '</section>';
+  }
+
   /* ---------- 7 poin ---------- */
 
   var LEVELS = [
@@ -224,7 +306,7 @@
       hook: "ERD itu gambar kerja. DBMS cuma mau tabel. Mapping adalah penerjemahnya.",
       chips: ["ERD: model konseptual", "Tabel: model logis", "1 kolom = 1 nilai", "PK & FK penentu bentuk"],
       visual: '<div class="erd" data-erd="a">' + ERD_CHEN +
-        '<p class="erd-cap" data-erd-info>Tap kotak atau elips buat lihat perannya.</p></div>',
+        '<p class="erd-cap"><span class="erd-cap-text">Tap kotak, elips, atau belah ketupat untuk detail.</span></p></div>',
       panel: null,
       table: {
         caption: "Dua dunia yang dijembatani",
@@ -332,7 +414,7 @@
       hook: "Nilai nggak punya identitas sendiri. Dia butuh induknya.",
       chips: ["Tanpa PK mandiri", "Punya kunci parsial", "Tergantung pemilik", "Persegi garis ganda"],
       visual: '<div class="erd" data-erd="e">' + WEAK_CHEN +
-        '<p class="erd-cap" data-erd-info>Tap bagian diagram buat lihat perannya.</p></div>',
+        '<p class="erd-cap"><span class="erd-cap-text">Tap bagian diagram untuk detail.</span></p></div>',
       table: {
         caption: "Ciri weak entity",
         head: ["Ciri", "Artinya"],
@@ -403,4 +485,5 @@
   ];
 
   window.LEVELS = LEVELS;
+  window.apaItuHTML = apaItuHTML;
 })();

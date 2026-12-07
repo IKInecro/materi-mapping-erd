@@ -141,23 +141,6 @@
         '<p><strong>PETUNJUK</strong>' + t.text + '</p></div>';
     }).join("");
 
-    var quiz = lv.quiz ? (
-      '<div class="block">' +
-        '<p class="sec-label">Cek paham</p>' +
-        '<div class="flip" data-flip>' +
-          '<button type="button" class="flip-btn" aria-expanded="false">' +
-            '<span class="flag">TEBAK DULU</span>' +
-            '<span class="flip-q">' + lv.quiz.q + '</span>' +
-            '<span class="flip-hint">Tap buat balik kartunya</span>' +
-          '</button>' +
-          '<div class="flip-answer" hidden>' +
-            '<span class="flip-tag">JAWABAN</span>' +
-            '<p>' + lv.quiz.a + '</p>' +
-          '</div>' +
-        '</div>' +
-      '</div>'
-    ) : "";
-
     var teaser = next
       ? '<button type="button" class="next-teaser" data-go="' + next.id + '">' +
           '<span>LANJUT ' + next.kode + ' — ' + next.judul + '<small>' + next.sub + '</small></span>' +
@@ -176,6 +159,7 @@
           '<span class="lvl-sub">' + lv.sub + '</span>' +
         '</div>' +
       '</header>' +
+      (window.apaItuHTML ? window.apaItuHTML(lv.id) : '') +
       '<p class="hook">' + lv.hook + '</p>' +
       '<ul class="chips">' + lv.chips.map(function (c) { return '<li class="chip">' + c + '</li>'; }).join("") + '</ul>' +
       '<div class="block"><p class="sec-label">' + (VISUAL_LABEL[lv.id] || "Bentuknya") + '</p>' + lv.visual + '</div>' +
@@ -190,7 +174,6 @@
       ) : '') +
       table +
       (tips ? '<div class="block">' + tips + '</div>' : '') +
-      quiz +
       teaser +
       '</article>';
   }
@@ -209,9 +192,57 @@
     btnNext.disabled = !canNext;
   }
 
+  var tip = $("#tip");
+
+  function hideTip() {
+    if (!tip) return;
+    if (!tip.hidden) tip.dataset.place = tip.dataset.place || "bottom";
+    tip.hidden = true;
+    $$(".hot.is-on", main).forEach(function (h) {
+      h.classList.remove("is-on");
+      h.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function showTip(hot) {
+    var body = hot.getAttribute("data-info");
+    if (!body) return;
+    var t = tip;
+    $(".tip-judul", t).textContent = hot.getAttribute("aria-label") || "";
+    $(".tip-isi", t).textContent = body;
+    $$(".hot", main).forEach(function (h) {
+      var on = h === hot;
+      h.classList.toggle("is-on", on);
+      h.setAttribute("aria-expanded", String(on));
+    });
+    t.hidden = false;
+    positionTip(hot);
+    play("tap");
+  }
+
+  /* Tip position: fixed, dihitung dari viewport. Flip ke atas kalau ruang bawah kurang. */
+  function positionTip(hot) {
+    var r = hot.getBoundingClientRect();
+    var margin = 12, gap = 10;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var top = r.bottom + gap;
+    if (top + th > window.innerHeight - margin) {
+      top = Math.max(margin, r.top - th - gap);
+    }
+    var left = r.left + r.width / 2 - tw / 2;
+    left = Math.max(margin, Math.min(left, window.innerWidth - tw - margin));
+    var arrowX = Math.max(16, Math.min(r.left + r.width / 2 - left, tw - 16));
+    tip.dataset.place = top < r.top ? "top" : "bottom";
+    tip.style.setProperty("--arrow-x", arrowX + "px");
+    tip.style.top = top + "px";
+    tip.style.left = left + "px";
+  }
+
   function mount(html, announce) {
+    hideTip();
     main.innerHTML = html;
     main.scrollTop = 0;
+    window.scrollTo(0, 0);
     var heading = $("h1", main);
     if (heading) {
       try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
@@ -278,17 +309,9 @@
   /* ------------------------------------------------------------ interaksi */
   main.addEventListener("click", function (e) {
     var hot = e.target.closest(".hot");
-    if (hot) {
-      var wasOn = hot.classList.contains("is-on");
-      $$(".hot", main).forEach(function (h) { h.classList.remove("is-on"); });
-      var cap = $("[data-erd-info]", main);
-      if (!wasOn) {
-        hot.classList.add("is-on");
-        if (cap) cap.textContent = hot.getAttribute("data-info");
-        play("tap");
-      } else if (cap) {
-        cap.textContent = "Tap kotak atau elips buat lihat perannya.";
-      }
+    if (hot && hot.getAttribute("data-info")) {
+      if (hot.classList.contains("is-on")) hideTip();
+      else showTip(hot);
       return;
     }
 
@@ -300,16 +323,24 @@
       return;
     }
 
-    var flipBtn = e.target.closest(".flip-btn");
-    if (flipBtn) {
-      var flip = flipBtn.closest(".flip");
-      var openNow = flipBtn.getAttribute("aria-expanded") === "true";
-      flipBtn.setAttribute("aria-expanded", String(!openNow));
-      var answer = flip.querySelector(".flip-answer");
-      if (answer) answer.hidden = openNow;
-      play("open");
-    }
   });
+
+  /* Klik di luar pemicu & tip menutup card. */
+  document.addEventListener("click", function (e) {
+    if (!tip || tip.hidden) return;
+    if (e.target.closest(".hot") || e.target.closest("#tip")) return;
+    hideTip();
+  });
+
+  function repositionTip() {
+    var hot = $(".hot.is-on", main);
+    if (!tip || tip.hidden) return;
+    if (!hot) { hideTip(); return; }
+    positionTip(hot);
+  }
+  window.addEventListener("resize", repositionTip);
+  window.addEventListener("orientationchange", repositionTip);
+  document.addEventListener("scroll", repositionTip, true);
 
   main.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
@@ -321,6 +352,7 @@
   });
 
   window.addEventListener("hashchange", function () {
+    hideTip();
     route();
   });
 
@@ -373,7 +405,10 @@
     if (tag === "input" || tag === "textarea" || tag === "select") return;
     if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-    else if (e.key === "Escape") { play("back"); go("menu"); }
+    else if (e.key === "Escape") {
+      if (tip && !tip.hidden) { play("back"); hideTip(); }
+      else { play("back"); go("menu"); }
+    }
   });
 
   /* ------------------------------------------------------------ boot */

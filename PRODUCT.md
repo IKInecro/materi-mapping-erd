@@ -19,7 +19,12 @@ dan hasil konversi yang kelihatan langsung — bukan definisi panjang.
 ## Prinsip isi
 - Satu layar = satu poin. Bisa selesai < 60 detik per poin.
 - Teks minimum: hook 1 kalimat, 3–5 chip poin kunci, tabel ringkas, kotak "petunjuk".
-- Konsep yang biasanya teks (contoh konversi) dijadikan **kartu flip** dan diagram yang bisa di-tap.
+- Konsep yang biasanya teks (contoh konversi) dijadikan diagram yang bisa di-tap.
+- Tiap poin dibuka blok **"Apa itu X?"**: definisi 1 kalimat + 2–3 poin + contoh
+  (dunia nyata → database). Teksnya identik dengan deck `ppt-mapping-erd`.
+- Diagram: tap elemen → **card melayang** nempel di elemen (judul + perannya, jadi apa di tabel).
+  Caption di bawah diagram dihapus.
+- Quiz "Cek paham" tidak ditampilkan (data `quiz` masih disimpan, UI-nya dilewati).
 - Istilah database ditulis apa adanya (entity, primary key, foreign key, 1NF) — ini materi kuliah.
 
 ## Sukses
