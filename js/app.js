@@ -61,7 +61,7 @@
   }
 
   function syncSfxButton() {
-    btnSfx.textContent = "SFX";
+    btnSfx.innerHTML = 'SFX<span class="sfx-dot" aria-hidden="true"></span>';
     btnSfx.setAttribute("aria-pressed", String(sfxOn));
     btnSfx.setAttribute("aria-label", sfxOn ? "Matikan efek suara" : "Nyalakan efek suara");
   }
@@ -86,7 +86,9 @@
         '<span class="lvl-kode" aria-hidden="true">' + lv.kode + '</span>' +
         '<span class="lvl-name">' + lv.judul + '</span>' +
         '<p>' + lv.sub + '</p>' +
-        (done ? '<span class="tick" aria-hidden="true">OK</span>' : '') +
+        '<span class="lvl-schema"><span class="lvl-schema-t">' + lv.contoh + '</span>' +
+          (done ? '<span class="tick" aria-hidden="true">OK</span>' : '') +
+        '</span>' +
         '</button>';
     }).join("");
 
@@ -94,7 +96,7 @@
 
     return '<section class="menu" aria-labelledby="menuHeading">' +
       '<h1 class="menu-title" id="menuHeading">MAPPING<br><span class="hl">ERD</span></h1>' +
-      '<p class="menu-lead">Dari gambar konseptual ke tabel yang bisa di-query. Tujuh poin, satu aturan per layar.</p>' +
+      '<p class="menu-lead">Dari ERD ke tabel yang bisa di-query. Tujuh aturan konversi, lengkap dengan skema hasilnya.</p>' +
       '<div class="levels">' + cards + '</div>' +
       '<div class="menu-status">' +
         '<div class="meter" aria-hidden="true"><span id="menuFill" style="display:block;height:100%;width:' +
@@ -106,6 +108,12 @@
         'MNC University · Dosen: Elfina Maulid, S.Pd., M.Kom.</p>' +
       '</section>';
   }
+
+  var VISUAL_LABEL = {
+    a: "Diagram ERD", b: "Satu entitas", c: "Empat jenis atribut",
+    d: "Tiga kardinalitas", e: "Diagram weak entity", f: "Sebelum / sesudah",
+    g: "Alur mapping"
+  };
 
   function levelHTML(lv, i) {
     var next = LEVELS[i + 1];
@@ -166,11 +174,21 @@
         '<span class="lvl-badge" aria-hidden="true">' + lv.kode + '</span>' +
         '<div class="head-info">' +
           '<h1 class="lvl-title" id="levelTitle" tabindex="-1">' + lv.judul + '</h1>' +
+          '<span class="lvl-sub">' + lv.sub + '</span>' +
         '</div>' +
       '</header>' +
       '<p class="hook">' + lv.hook + '</p>' +
       '<ul class="chips">' + lv.chips.map(function (c) { return '<li class="chip">' + c + '</li>'; }).join("") + '</ul>' +
-      '<div class="block"><p class="sec-label">Bentuknya</p>' + lv.visual + '</div>' +
+      '<div class="block"><p class="sec-label">' + (VISUAL_LABEL[lv.id] || "Bentuknya") + '</p>' + lv.visual + '</div>' +
+      (lv.schema ? (
+        '<div class="block">' +
+          '<p class="sec-label">Hasil akhir</p>' +
+          '<div class="schema">' +
+            '<div class="schema-head"><i aria-hidden="true"></i>skema relasional</div>' +
+            '<pre tabindex="0" aria-label="Skema hasil mapping">' + lv.schema + '</pre>' +
+          '</div>' +
+        '</div>'
+      ) : '') +
       table +
       (tips ? '<div class="block">' + tips + '</div>' : '') +
       quiz +
@@ -203,6 +221,7 @@
   }
 
   function renderMenu(announce) {
+    btnBack.hidden = true;
     mount(menuHTML(), announce || "Menu tujuh poin");
     setChrome("P5", "MAPPING ERD");
     var opened = seen.length;
@@ -217,6 +236,7 @@
       seen.push(id);
       store.set("merd.seen", seen);
     }
+    btnBack.hidden = false;
     mount(levelHTML(lv, i), announce || ("Poin " + lv.kode + ", " + lv.judul));
     setChrome(lv.kode, lv.no + " · " + lv.judul.toUpperCase());
     setBar(i + 1, LEVELS.length, (lv.no) + " / 07", true, true);

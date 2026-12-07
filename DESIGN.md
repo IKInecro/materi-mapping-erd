@@ -12,6 +12,14 @@ colors:
   signal-green: "#22c55e"
   signal-orange: "#ff5500"
   note-pink: "#ffe1ec"
+  ink-on-yellow: "#3b3300"
+  ink-on-green: "#06240f"
+  bad-cell: "#ffe0d2"
+  bad-cell-ink: "#7a1b00"
+  good-tag: "#cff7da"
+  good-note: "#146b33"
+  bad-tag: "#ffd9c7"
+  good-note-dark: "#5ee08c"
   paper-dark: "#0f0f12"
   ink-dark: "#f3f0e7"
   surface-dark: "#191920"
@@ -39,6 +47,12 @@ typography:
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
+    letterSpacing: "0em"
+  body-small:
+    fontFamily: "Space Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.45
     letterSpacing: "0em"
   mono:
     fontFamily: "JetBrains Mono, ui-monospace, Courier New, monospace"
@@ -133,6 +147,7 @@ Palet kertas-dan-tinta dengan lima warna sinyal yang muncul sebagai penanda, buk
 - **Title** (600, `clamp(1.85rem, 9.5vw, 2.4rem)`, 0.94): judul tiap poin di samping badge huruf.
 - **Headline** (600, 14–17px, 1.1): nama level di kartu menu.
 - **Body** (400, 14.5–15px, 1.45–1.5): hook, isi tip, jawaban kuis. Lebar baris dibatasi 34–38ch.
+- **Body Small** (400, 13px, 1.4–1.45): isi kartu reveal, jawaban kuis, catatan sebelum/sesudah.
 - **Label** (400, 11px, letter-spacing 0.03–0.14em, uppercase): tombol chrome, label bagian, status bar. Label non-interaktif boleh 8–10px (VCR), teks fungsional tidak di bawah 11px.
 - **Mono** (400–700, 9.5–12px): chip, isi tabel, caption diagram, skema relasi, atribut.
 
@@ -147,7 +162,7 @@ Mobile-first, satu kolom di dalam frame ponsel. `.app` selebar 100% dengan `max-
 
 - Chrome atas: tombol MENU, kode + judul, toggle tema dan SFX.
 - Main: padding `16px 16px 28px` (13px di ≤380px), scroll vertikal, `overflow-x: hidden`.
-- Grid level: 2 kolom, gap 11px; kartu 07 melebar penuh. Tinggi minimum 108px (104px di ≤380px), kartu lebar 88px.
+- Grid level: 2 kolom, gap 11px; kartu 07 melebar penuh. Tinggi minimum 116px (112px di ≤380px), kartu lebar 88px. Kaki kartu memuat satu baris skema contoh (mono 9px) dengan tanda `OK` inline saat sudah dibuka.
 - Tabel: lebar penuh, `overflow-x: auto` untuk skema panjang; kolom pertama `nowrap`.
 - Bar bawah: prev / meter + label / next, padding aman `env(safe-area-inset-bottom)`.
 - Ritme blok: `margin-top: 24px` per bagian; label bagian 8px di atas isinya.
@@ -195,10 +210,13 @@ Sudut 0px di semua elemen: kartu, tombol, chip, tabel, badge. Bentuk yang berota
 Tidak ada input teks. Kontrol state: tombol kuis `TEBAK DULU` (reveal kartu) dan toggle tema/SFX; semuanya border 3px dengan bayangan 4px, bukan field.
 
 ### Navigation
-Chrome atas: tombol MENU (mono 11px) + kode P5 + judul; toggle tema (ikon matahari) dan SFX (teks `SFX`, dicoret saat mati). Bar bawah: chevron prev/next 42px, meter progres kuning dengan border 3px, label posisi `0X / 07`. Rute hash `#/poin/a`…`g`; geser horizontal dan tombol panah kiri/kanan berpindah poin, Escape ke menu.
+Chrome atas: tombol MENU (mono 11px, disembunyikan saat sudah di menu) + kode P5 + judul; toggle tema (ikon matahari) dan SFX (teks `SFX` + kotak indikator: kuning saat hidup, kosong saat mati). Bar bawah: chevron prev/next 42px, meter progres kuning dengan border 3px, label posisi `0X / 07`. Rute hash `#/poin/a`…`g`; geser horizontal dan tombol panah kiri/kanan berpindah poin, Escape ke menu.
 
 ### Signature Component: ERD Hotspot
 Diagram Chen inline (SVG) dengan `<rect>`/`<ellipse>` transparan di atas entitas, relasi, dan atribut. Tap menandai bentuk dengan isi kuning 45% dan menulis perannya di caption bergaris putus-putus di bawah diagram; tap ulang mengembalikan caption awal. Fokus keyboard memakai outline biru pada bentuk.
+
+### Signature Component: Schema Panel
+Panel hasil mapping: latar tinta dengan teks paper (terbalik di dark theme), header `SKEMA RELASIONAL` bergaris bawah 3px dan kotak hijau, isi `<pre>` mono 10px/1.55 yang bisa discroll horizontal. Muncul setelah diagram dan sebelum tabel; label bagian per poin (Diagram ERD, Empat jenis atribut, Tiga kardinalitas, dst.).
 
 ### Signature Component: Flip Reveal
 Kartu kuis: tombol penuh berisi label TEBAK DULU, pertanyaan, dan petunjuk. Saat dibuka, tombol berubah kuning (`aria-expanded="true"`) dan jawaban dicap masuk dengan animasi `stamp` (rotate −1.6° → 0, scale 0.97 → 1, 260ms) plus SFX `open`. Bukan accordion `+`/`–`.

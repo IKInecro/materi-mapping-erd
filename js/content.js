@@ -176,7 +176,9 @@
   var LEVELS = [
     {
       id: "a", kode: "A", no: "01", judul: "Konsep Dasar",
-      sub: "ERD → tabel", accent: "yellow",
+      sub: "ERD → tabel",
+      contoh: "mahasiswa(nim PK)",
+      schema: "mahasiswa  (nim PK, nama, jalan, kota, kode_pos)\nmata_kuliah(kode_mk PK, nama_mk, sks)\nmengambil  (nim FK, kode_mk FK, PK(nim, kode_mk))", accent: "yellow",
       hook: "ERD itu gambar kerja. DBMS cuma mau tabel. Mapping adalah penerjemahnya.",
       chips: ["ERD: model konseptual", "Tabel: model logis", "1 kolom = 1 nilai", "PK & FK penentu bentuk"],
       visual: '<div class="erd" data-erd="a">' + ERD_CHEN +
@@ -200,7 +202,9 @@
     },
     {
       id: "b", kode: "B", no: "02", judul: "Entitas",
-      sub: "1 entitas = 1 tabel", accent: "blue",
+      sub: "1 entitas = 1 tabel",
+      contoh: "mahasiswa(nim PK)",
+      schema: "mahasiswa (\n  nim      CHAR(8)      PK,\n  nama     VARCHAR(60),\n  jalan    VARCHAR(80),\n  kota     VARCHAR(40),\n  kode_pos CHAR(5)\n)", accent: "blue",
       hook: "Satu entitas kuat jadi satu tabel. Primary key ditentukan di langkah ini.",
       chips: ["1 entitas kuat = 1 tabel", "Atribut jadi kolom", "Tandai primary key", "FK menyusul nanti"],
       visual: entityToTable(),
@@ -222,7 +226,9 @@
     },
     {
       id: "c", kode: "C", no: "03", judul: "Atribut",
-      sub: "4 jenis, 4 perlakuan", accent: "pink",
+      sub: "4 jenis, 4 perlakuan",
+      contoh: "alamat → 3 kolom",
+      schema: "-- sebelum\nmahasiswa(nim PK, nama, alamat, telepon)\n\n-- sesudah\nmahasiswa(nim PK, nama, jalan, kota, kode_pos)\ntelepon  (nim FK, nomor, PK(nim, nomor))", accent: "pink",
       hook: "Nggak semua atribut jadi satu kolom. Jenisnya menentukan perlakuannya.",
       chips: ["Sederhana → 1 kolom", "Komposit → dipecah", "Multivalue → tabel baru", "Turunan → nggak disimpan"],
       visual: `
@@ -250,7 +256,9 @@
     },
     {
       id: "d", kode: "D", no: "04", judul: "Relasi",
-      sub: "FK di sisi yang benar", accent: "yellow",
+      sub: "FK di sisi yang benar",
+      contoh: "1:N → fk di N",
+      schema: "-- 1 : 1\ndosen(nip PK, id_ruang FK UNIQUE)\n\n-- 1 : N  (FK di sisi banyak)\nmahasiswa(nim PK, nip_wali FK)\n\n-- N : M  (tabel jembatan)\nmengambil(nim FK, kode_mk FK, nilai, PK(nim, kode_mk))", accent: "yellow",
       hook: "Relasi nggak selalu jadi tabel baru. Kuncinya ada di kardinalitas.",
       chips: ["1:1 → FK + UNIQUE", "1:N → FK di sisi banyak", "N:M → tabel jembatan", "Atribut relasi ikut tabelnya"],
       visual: `
@@ -276,7 +284,9 @@
     },
     {
       id: "e", kode: "E", no: "05", judul: "Weak Entity",
-      sub: "PK gabungan", accent: "blue",
+      sub: "PK gabungan",
+      contoh: "PK(nim, kode_mk)",
+      schema: "nilai (\n  nim     FK → mahasiswa.nim,\n  kode_mk FK → mata_kuliah.kode_mk,\n  nilai   DECIMAL(5,2),\n  PK (nim, kode_mk)\n)", accent: "blue",
       hook: "Nilai nggak punya identitas sendiri. Dia butuh induknya.",
       chips: ["Tanpa PK mandiri", "Punya kunci parsial", "Tergantung pemilik", "Persegi garis ganda"],
       visual: '<div class="erd" data-erd="e">' + WEAK_CHEN +
@@ -299,7 +309,9 @@
     },
     {
       id: "f", kode: "F", no: "06", judul: "Multivalue",
-      sub: "Pisahkan tabel", accent: "orange",
+      sub: "Pisahkan tabel",
+      contoh: "telepon(nim, nomor)",
+      schema: "-- salah: 1 sel isi 2 nomor\nmahasiswa(nim PK, nama, telepon)\n\n-- benar: tabel sendiri\ntelepon(nim FK, nomor, PK(nim, nomor))", accent: "orange",
       hook: "Satu sel isi banyak nomor? Itu pelanggaran 1NF, bukan efisiensi.",
       chips: ["Melanggar 1NF", "Susah di-query", "Rentan inkonsisten", "Solusi: tabel terpisah"],
       visual: multiBeforeAfter(),
@@ -321,7 +333,9 @@
     },
     {
       id: "g", kode: "G", no: "07", judul: "Sintesis",
-      sub: "Urutan kerja", accent: "green", wide: true,
+      sub: "Urutan kerja",
+      contoh: "5 langkah berurutan",
+      schema: "1  entitas  → tabel\n2  atribut  → kolom\n3  relasi   → FK\n4  N:M      → tabel jembatan\n5  cek      → atomic + identitas", accent: "green", wide: true,
       hook: "Semua aturan tumpu pada satu prinsip: kolom atomic, baris punya identitas.",
       chips: ["Entitas dulu", "Atribut kedua", "Relasi terakhir", "Cek ulang"],
       visual: FLOW,
