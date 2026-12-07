@@ -33,7 +33,7 @@ dan hasil konversi yang kelihatan langsung — bukan definisi panjang.
 - Bahasa Indonesia santai-tapi-teknis (istilah Inggris tetap).
 - Visual: neo-brutalis game, mengikuti `portofolio-game-revamp` (paper, ink, border tebal,
   hard shadow, font VCR/Space Grotesk, SFX). SFX wajib ikut.
-- Nama anggota tidak ditampilkan. Nomor kelompok masih placeholder `[nomor]` sampai diisi pemilik;
+- Nama anggota tidak ditampilkan. Nama kelompok tampil sebagai `mpruy`;
 nama dosen diambil dari makalah P5 yang sudah disusun, bukan karangan.
 
 ## Non-goal

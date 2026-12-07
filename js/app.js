@@ -103,8 +103,7 @@
           Math.round((count / LEVELS.length) * 100) + '%;background:var(--yellow)"></span></div>' +
         '<span>' + count + '/' + LEVELS.length + ' dibuka</span>' +
       '</div>' +
-      '<p class="credit"><b>Mapping ERD</b> · Basis Data · Kelompok ' +
-        '<span class="credit-edit" title="Ganti dengan nomor kelompok">[nomor]</span><br>' +
+      '<p class="credit"><b>Mapping ERD</b> · Basis Data · Kelompok mpruy<br>' +
         'MNC University · Dosen: Elfina Maulid, S.Pd., M.Kom.</p>' +
       '</section>';
   }

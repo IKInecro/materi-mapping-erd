@@ -498,12 +498,6 @@ main::-webkit-scrollbar-thumb {
   color: var(--ink);
 }
 
-.credit-edit {
-  padding: 0 3px;
-  border-bottom: 2px dashed var(--ink);
-  color: var(--ink);
-}
-
 /* ---------------------------------------------------------------- level */
 .screen {
   animation: rise 0.3s var(--ease) both;
