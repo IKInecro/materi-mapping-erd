@@ -464,6 +464,12 @@ main::-webkit-scrollbar-thumb {
   color: var(--ink);
 }
 
+.credit-edit {
+  padding: 0 3px;
+  border-bottom: 2px dashed var(--ink);
+  color: var(--ink);
+}
+
 /* ---------------------------------------------------------------- level */
 .screen {
   animation: rise 0.3s var(--ease) both;
@@ -511,20 +517,13 @@ main::-webkit-scrollbar-thumb {
   min-width: 0;
 }
 
-.kicker-sub {
-  font: 8.5px/1.2 var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .lvl-title:focus,
 .lvl-title:focus-visible {
   outline: none;
 }
 
 .lvl-title {
-  margin-top: 4px;
+  margin-top: 0;
   font: 600 clamp(1.85rem, 9.5vw, 2.4rem) / 0.94 var(--font-title);
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -961,59 +960,85 @@ main::-webkit-scrollbar-thumb {
   letter-spacing: 0.1em;
 }
 
-/* ---------------------------------------------------------------- quiz */
-.quiz {
+/* ---------------------------------------------------------------- flip card */
+.flip-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 11px;
   border: var(--line);
   background: var(--white);
+  color: var(--ink);
   box-shadow: var(--shadow-xs);
-}
-
-.quiz summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 11px;
-  font: 11px/1.3 var(--font-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-align: left;
   cursor: pointer;
-  list-style: none;
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.18s;
 }
 
-.quiz summary::-webkit-details-marker {
-  display: none;
+.flip-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
-.quiz summary::after {
-  content: "+";
-  margin-left: auto;
-  font: 16px/1 var(--font-display);
+.flip-btn[aria-expanded="true"] {
+  background: var(--yellow);
+  color: #111;
 }
 
-.quiz[open] summary::after {
-  content: "–";
-}
-
-.quiz .quiz-q {
-  padding: 0 11px 9px;
-  font-size: 12.5px;
+.flip-q {
+  font-size: 13px;
   line-height: 1.4;
 }
 
-.quiz .quiz-a {
-  margin: 0 11px 11px;
-  padding-top: 8px;
-  border-top: 2px dashed var(--ink);
-  font-size: 12.5px;
+.flip-hint {
+  font: 9px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.flip-btn[aria-expanded="true"] .flip-hint {
+  color: #3b3300;
+}
+
+.flip-answer {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: var(--line);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+  transform-origin: 50% 0;
+  animation: stamp 0.26s var(--ease) both;
+}
+
+.flip-answer p {
+  margin-top: 6px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
-.flag {
-  padding: 2px 4px;
+.flip-tag {
+  display: inline-block;
+  padding: 2px 5px;
   border: 2px solid #111;
   background: var(--green);
   color: #06240f;
-  font: 7.5px/1.3 var(--font-display);
+  font: 9px/1.3 var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-1.6deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------------------------------------------------------------- flow */

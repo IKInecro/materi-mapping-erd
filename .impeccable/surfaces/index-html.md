@@ -31,7 +31,7 @@ FIRST VIEWPORT: chrome tipis di atas (MENU, kode P5, toggle SFX/invert), judul b
 MAPPING ERD dengan garis bawah tebal, satu kalimat tesis, grid 7 kartu level dua kolom
 (nomor + kode + judul + pancingan), meter progres "0/7" menempel di bawah grid.
 
-FORM: level-select arcade brutalist; seed: none (direction pinned by brief).
+FORM: level-select arcade brutalist. seed: none — no roll was run; the world is pinned by the user's words (neo-brutalist like portofolio-game-revamp) and by OWN-WORLD above, so there is no seed reference to corroborate.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish
 review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

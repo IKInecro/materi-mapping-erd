@@ -67,10 +67,8 @@
   }
 
   /* ------------------------------------------------------------ tema */
-  var theme = store.get("merd.theme", null);
-  if (theme !== "dark" && theme !== "light") {
-    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  var theme = store.get("merd.theme", "light");
+  if (theme !== "dark" && theme !== "light") theme = "light";
 
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
@@ -88,7 +86,7 @@
         '<span class="lvl-kode" aria-hidden="true">' + lv.kode + '</span>' +
         '<span class="lvl-name">' + lv.judul + '</span>' +
         '<p>' + lv.sub + '</p>' +
-        '<span class="tick" aria-label="sudah dibuka">OK</span>' +
+        (done ? '<span class="tick" aria-hidden="true">OK</span>' : '') +
         '</button>';
     }).join("");
 
@@ -97,13 +95,15 @@
     return '<section class="menu" aria-labelledby="menuHeading">' +
       '<h1 class="menu-title" id="menuHeading">MAPPING<br><span class="hl">ERD</span></h1>' +
       '<p class="menu-lead">Dari gambar konseptual ke tabel yang bisa di-query. Tujuh poin, satu aturan per layar.</p>' +
+      '<div class="levels">' + cards + '</div>' +
       '<div class="menu-status">' +
         '<div class="meter" aria-hidden="true"><span id="menuFill" style="display:block;height:100%;width:' +
-          Math.round((count / LEVELS.length) * 100) + '%;background:var(--yellow);border-right:3px solid var(--ink)"></span></div>' +
+          Math.round((count / LEVELS.length) * 100) + '%;background:var(--yellow)"></span></div>' +
         '<span>' + count + '/' + LEVELS.length + ' dibuka</span>' +
       '</div>' +
-      '<div class="levels">' + cards + '</div>' +
-      '<p class="credit"><b>Mapping ERD</b> · Basis Data<br>MNC University · Dosen: Elfina Maulid, S.Pd., M.Kom.</p>' +
+      '<p class="credit"><b>Mapping ERD</b> · Basis Data · Kelompok ' +
+        '<span class="credit-edit" title="Ganti dengan nomor kelompok">[nomor]</span><br>' +
+        'MNC University · Dosen: Elfina Maulid, S.Pd., M.Kom.</p>' +
       '</section>';
   }
 
@@ -137,11 +137,17 @@
     var quiz = lv.quiz ? (
       '<div class="block">' +
         '<p class="sec-label">Cek paham</p>' +
-        '<details class="quiz">' +
-          '<summary><span class="flag">TEBAK DULU</span> Lihat pertanyaan</summary>' +
-          '<p class="quiz-q">' + lv.quiz.q + '</p>' +
-          '<p class="quiz-a"><b>Jawaban.</b> ' + lv.quiz.a + '</p>' +
-        '</details>' +
+        '<div class="flip" data-flip>' +
+          '<button type="button" class="flip-btn" aria-expanded="false">' +
+            '<span class="flag">TEBAK DULU</span>' +
+            '<span class="flip-q">' + lv.quiz.q + '</span>' +
+            '<span class="flip-hint">Tap buat balik kartunya</span>' +
+          '</button>' +
+          '<div class="flip-answer" hidden>' +
+            '<span class="flip-tag">JAWABAN</span>' +
+            '<p>' + lv.quiz.a + '</p>' +
+          '</div>' +
+        '</div>' +
       '</div>'
     ) : "";
 
@@ -159,7 +165,6 @@
       '<header class="lvl-head">' +
         '<span class="lvl-badge" aria-hidden="true">' + lv.kode + '</span>' +
         '<div class="head-info">' +
-          '<p class="kicker-sub">Poin ' + lv.no + ' / 07 · ' + lv.sub + '</p>' +
           '<h1 class="lvl-title" id="levelTitle" tabindex="-1">' + lv.judul + '</h1>' +
         '</div>' +
       '</header>' +
@@ -276,8 +281,15 @@
       return;
     }
 
-    var summary = e.target.closest(".quiz summary");
-    if (summary) play("open");
+    var flipBtn = e.target.closest(".flip-btn");
+    if (flipBtn) {
+      var flip = flipBtn.closest(".flip");
+      var openNow = flipBtn.getAttribute("aria-expanded") === "true";
+      flipBtn.setAttribute("aria-expanded", String(!openNow));
+      var answer = flip.querySelector(".flip-answer");
+      if (answer) answer.hidden = openNow;
+      play("open");
+    }
   });
 
   main.addEventListener("keydown", function (e) {

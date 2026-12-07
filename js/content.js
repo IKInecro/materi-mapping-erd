@@ -276,7 +276,7 @@
     },
     {
       id: "e", kode: "E", no: "05", judul: "Weak Entity",
-      sub: "PK gabungan", accent: "orange",
+      sub: "PK gabungan", accent: "blue",
       hook: "Nilai nggak punya identitas sendiri. Dia butuh induknya.",
       chips: ["Tanpa PK mandiri", "Punya kunci parsial", "Tergantung pemilik", "Persegi garis ganda"],
       visual: '<div class="erd" data-erd="e">' + WEAK_CHEN +
@@ -299,7 +299,7 @@
     },
     {
       id: "f", kode: "F", no: "06", judul: "Multivalue",
-      sub: "Pisahkan tabel", accent: "pink",
+      sub: "Pisahkan tabel", accent: "orange",
       hook: "Satu sel isi banyak nomor? Itu pelanggaran 1NF, bukan efisiensi.",
       chips: ["Melanggar 1NF", "Susah di-query", "Rentan inkonsisten", "Solusi: tabel terpisah"],
       visual: multiBeforeAfter(),

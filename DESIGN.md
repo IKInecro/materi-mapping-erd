@@ -100,19 +100,19 @@ Palet kertas-dan-tinta dengan lima warna sinyal yang muncul sebagai penanda, buk
 
 ### Primary
 - **Signal Yellow** (#FACC15): kartu level aktif/lebar, badge, meter progres, tombol lanjut, header tabel, kotak `flow-no`. Satu-satunya warna yang boleh memenuhi satu blok besar.
-- **Signal Pink** (#FF4D8D): badge poin Atribut/Multivalue dan kotak PETUNJUK (`#FFE1EC` sebagai latar catatan, tinta tetap hitam).
+- **Signal Pink** (#FF4D8D): badge poin Atribut (perlakuan atribut) dan kotak PETUNJUK (`#FFE1EC` sebagai latar catatan, tinta tetap hitam).
 
 ### Secondary
-- **Signal Blue** (#0038FF): badge poin Entitas dan cincin fokus keyboard (`outline: 3px`).
+- **Signal Blue** (#0038FF): badge poin Entitas dan weak entity (struktur kunci), plus cincin fokus keyboard (`outline: 3px`).
 - **Signal Green** (#22C55E): hasil konversi benar, tag TABEL, tanda selesai (`OK`).
-- **Signal Orange** (#FF5500): badge weak entity, penanda pelanggaran aturan.
+- **Signal Orange** (#FF5500): badge poin Multivalue — tempat pelanggaran 1NF benar-benar terjadi.
 
 ### Neutral
 - **Paper** (#FAFAFA): latar aplikasi; grid 28px tipis di belakang frame.
 - **Ink** (#111111): teks, border, bayangan, header tabel terbalik.
 - **Surface** (#FFFFFF): semua kartu, panel, tabel, tombol.
 - **Muted** (#555555): teks sekunder, caption, keterangan gambar.
-- **Dark theme** memetakan paper → `#0F0F12`, ink → `#F3F0E7`, surface → `#191920`, muted → `#B6B0A3`; warna sinyal dinaikkan kecerlangannya (biru `#6D8CFF`, hijau `#3BE07B`, oranye `#FF7B36`).
+- **Default selalu paper terang**; dark theme hanya aktif lewat toggle dan disimpan di localStorage. Dark memetakan paper → `#0F0F12`, ink → `#F3F0E7`, surface → `#191920`, muted → `#B6B0A3`; warna sinyal dinaikkan kecerlangannya (biru `#6D8CFF`, hijau `#3BE07B`, oranye `#FF7B36`).
 
 ### Named Rules
 **The One Signal Rule.** Satu layar memakai kuning sebagai aksi utama; pink, biru, hijau, dan oranye hanya muncul pada badge, tag, atau hasil. Jangan mengecat dua blok besar dengan dua sinyal berbeda.
@@ -192,13 +192,16 @@ Sudut 0px di semua elemen: kartu, tombol, chip, tabel, badge. Bentuk yang berota
 - **Internal Padding:** 8–12px; kartu level `9px 10px 11px`.
 
 ### Inputs / Fields
-Tidak ada input teks. Satu-satunya kontrol state adalah `<details>` kuis dan tombol toggle; keduanya memakai border 3px dan bayangan 4px, bukan field.
+Tidak ada input teks. Kontrol state: tombol kuis `TEBAK DULU` (reveal kartu) dan toggle tema/SFX; semuanya border 3px dengan bayangan 4px, bukan field.
 
 ### Navigation
 Chrome atas: tombol MENU (mono 11px) + kode P5 + judul; toggle tema (ikon matahari) dan SFX (teks `SFX`, dicoret saat mati). Bar bawah: chevron prev/next 42px, meter progres kuning dengan border 3px, label posisi `0X / 07`. Rute hash `#/poin/a`…`g`; geser horizontal dan tombol panah kiri/kanan berpindah poin, Escape ke menu.
 
 ### Signature Component: ERD Hotspot
 Diagram Chen inline (SVG) dengan `<rect>`/`<ellipse>` transparan di atas entitas, relasi, dan atribut. Tap menandai bentuk dengan isi kuning 45% dan menulis perannya di caption bergaris putus-putus di bawah diagram; tap ulang mengembalikan caption awal. Fokus keyboard memakai outline biru pada bentuk.
+
+### Signature Component: Flip Reveal
+Kartu kuis: tombol penuh berisi label TEBAK DULU, pertanyaan, dan petunjuk. Saat dibuka, tombol berubah kuning (`aria-expanded="true"`) dan jawaban dicap masuk dengan animasi `stamp` (rotate −1.6° → 0, scale 0.97 → 1, 260ms) plus SFX `open`. Bukan accordion `+`/`–`.
 
 ### Signature Component: Transform Pair
 Dua kotak (ERD → TABEL) dipisah panah bergaris; kotak kiri bertag hitam, kotak kanan bertag hijau. Keduanya `justify-content: space-between` supaya tinggi sama saat isi berbeda.
