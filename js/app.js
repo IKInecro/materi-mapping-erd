@@ -227,7 +227,8 @@
     var tw = tip.offsetWidth, th = tip.offsetHeight;
     var top = r.bottom + gap;
     if (top + th > window.innerHeight - margin) {
-      top = Math.max(margin, r.top - th - gap);
+      var up = r.top - th - gap;
+      if (up >= margin) top = up;
     }
     var left = r.left + r.width / 2 - tw / 2;
     left = Math.max(margin, Math.min(left, window.innerWidth - tw - margin));
@@ -325,10 +326,11 @@
 
   });
 
-  /* Klik di luar pemicu & tip menutup card. */
+  /* Klik di luar pemicu & tip menutup card. Tap di dalam #konten (mis. <svg> yang
+     jadi target sentuhan) tidak menutup, supaya tap pembuka tidak membatalkan dirinya. */
   document.addEventListener("click", function (e) {
     if (!tip || tip.hidden) return;
-    if (e.target.closest(".hot") || e.target.closest("#tip")) return;
+    if (e.target.closest(".hot") || e.target.closest("#tip") || main.contains(e.target)) return;
     hideTip();
   });
 
