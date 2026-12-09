@@ -224,7 +224,7 @@
       db: ["Tabel relasional", "mahasiswa · mata_kuliah · mengambil"]
     },
     b: {
-      tanya: "Apa itu", topik: "entitas",
+      label: "Konversi entitas", tanya: "Konversi entitas:", topik: "apa itu entitas?",
       def: "Entitas adalah objek atau hal nyata yang datanya disimpan; tiap entitas kuat jadi satu tabel.",
       poin: ["<b>Entitas = benda, bukan sifat.</b> Benda bisa punya banyak baris data sendiri.",
         "<b>Contoh: Mahasiswa.</b> Tiap mahasiswa punya NIM, nama, dan tanggal lahir sendiri.",
@@ -233,7 +233,7 @@
       db: ["Dua tabel", "mahasiswa · mata_kuliah"]
     },
     c: {
-      tanya: "Apa itu", topik: "atribut",
+      label: "Konversi atribut", tanya: "Konversi atribut:", topik: "apa itu atribut?",
       def: "Atribut adalah sifat atau data yang dimiliki entitas; jenisnya menentukan jadi berapa kolom.",
       poin: ["<b>Empat jenis.</b> Sederhana, komposit, multivalue, dan turunan.",
         "<b>Komposit &amp; multivalue diperlakukan khusus.</b> Komposit dipecah; multivalue pindah tabel.",
@@ -242,7 +242,7 @@
       db: ["Kolom di tabel", "nim · nama · tanggal_lahir · jalan…"]
     },
     d: {
-      tanya: "Apa itu", topik: "relasi",
+      label: "Konversi relasi", tanya: "Konversi relasi:", topik: "apa itu relasi?",
       def: "Relasi adalah hubungan bermakna antar entitas; kardinalitasnya (1:1, 1:N, N:M) menentukan di mana foreign key diletakkan.",
       poin: ["<b>Relasi bukan tabel baru</b> — kecuali N:M, yang butuh tabel jembatan.",
         "<b>FK menunjuk PK.</b> Foreign key hanya sah jika primary key tujuan sudah ada.",
@@ -260,7 +260,7 @@
       db: ["PK gabungan", "nilai(nim, kode_mk, skor)"]
     },
     f: {
-      tanya: "Apa itu", topik: "multivalue",
+      label: "Penanganan multivalue", tanya: "Penanganan multivalue:", topik: "apa itu multivalue?",
       def: "Atribut multivalue adalah atribut yang dalam satu entitas bisa punya banyak nilai, sehingga tidak boleh disimpan di satu kolom.",
       poin: ["<b>Contoh: nomor telepon.</b> Satu mahasiswa bisa punya lebih dari satu nomor.",
         "<b>Melanggar 1NF.</b> Satu sel berisi daftar nilai = data tidak atomik.",
@@ -283,7 +283,7 @@
     var d = APA_ITU[id];
     if (!d) return "";
     return '<section class="apa-itu" aria-labelledby="apaItuTitle">' +
-      '<p class="sec-label">Apa itu</p>' +
+      '<p class="sec-label">' + (d.label || "Apa itu") + '</p>' +
       '<p class="apa-itu-q" id="apaItuTitle">' + d.tanya + ' <b>' + d.topik + '</b>?</p>' +
       '<p class="apa-itu-def">' + d.def + '</p>' +
       '<ul class="apa-itu-poin">' + d.poin.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' +
@@ -325,7 +325,7 @@
       }
     },
     {
-      id: "b", kode: "B", no: "02", judul: "Entitas",
+      id: "b", kode: "B", no: "02", judul: "Konversi Entitas",
       sub: "1 entitas = 1 tabel",
       contoh: "mahasiswa(nim PK)",
       schema: "mahasiswa (\n  nim      CHAR(8)      PK,\n  nama     VARCHAR(60),\n  tanggal_lahir DATE,\n  jalan    VARCHAR(80),\n  kota     VARCHAR(40),\n  kode_pos CHAR(5)\n)", accent: "blue",
@@ -349,7 +349,7 @@
       }
     },
     {
-      id: "c", kode: "C", no: "03", judul: "Atribut",
+      id: "c", kode: "C", no: "03", judul: "Konversi Atribut",
       sub: "4 jenis, 4 perlakuan",
       contoh: "alamat → 3 kolom",
       schema: "-- sebelum\nmahasiswa(nim PK, nama, alamat, telepon)\n\n-- sesudah\nmahasiswa(nim PK, nama, jalan, kota, kode_pos)\ntelepon  (nim FK, nomor, PK(nim, nomor))", accent: "pink",
@@ -379,7 +379,7 @@
       }
     },
     {
-      id: "d", kode: "D", no: "04", judul: "Relasi",
+      id: "d", kode: "D", no: "04", judul: "Konversi Relasi",
       sub: "FK di sisi yang benar",
       contoh: "1:N → fk di N",
       schema: "-- 1 : 1\ndosen(nip PK, id_ruang FK UNIQUE)\n\n-- 1 : N  (FK di sisi banyak)\nmahasiswa(nim PK, nip_wali FK)\n\n-- N : M  (tabel jembatan)\nmengambil(nim FK, kode_mk FK, nilai, PK(nim, kode_mk))", accent: "yellow",
@@ -432,7 +432,7 @@
       }
     },
     {
-      id: "f", kode: "F", no: "06", judul: "Multivalue",
+      id: "f", kode: "F", no: "06", judul: "Penanganan Multivalue",
       sub: "Pisahkan tabel",
       contoh: "telepon(nim, nomor)",
       schema: "-- salah: 1 sel isi 2 nomor\nmahasiswa(nim PK, nama, telepon)\n\n-- benar: tabel sendiri\ntelepon(nim FK, nomor, PK(nim, nomor))", accent: "orange",
